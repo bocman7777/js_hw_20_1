@@ -2,13 +2,11 @@ $(document).ready(function () {
     const taskInput = $("#taskInput");
     const taskList = $("#taskList");
 
-    // Завантаження із localStorage
     function loadTasks() {
         const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
         tasks.forEach(t => addTaskToList(t.text, t.done));
     }
 
-    // Збереження у localStorage
     function saveTasks() {
         const tasks = [];
         taskList.children().each(function () {
@@ -20,7 +18,6 @@ $(document).ready(function () {
         localStorage.setItem("tasks", JSON.stringify(tasks));
     }
 
-    // Додавання елемента
     function addTaskToList(text, done = false) {
         const li = $(`
       <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -34,27 +31,23 @@ $(document).ready(function () {
 
         li.find(".form-check-input").prop("checked", done);
 
-        // Показ у модалі
         li.find(".task-text").on("click", function () {
             $("#modalBody").text($(this).text());
             const modal = new bootstrap.Modal($("#taskModal"));
             modal.show();
         });
 
-        // Видалення
         li.find(".btn-danger").on("click", function () {
             li.remove();
             saveTasks();
         });
 
-        // Зміна стану
         li.find(".form-check-input").on("change", saveTasks);
 
         taskList.append(li);
         saveTasks();
     }
 
-    // Додавання через кнопку
     $("#addTask").on("click", function () {
         const text = taskInput.val().trim();
         if (text) {
@@ -63,7 +56,6 @@ $(document).ready(function () {
         }
     });
 
-    // Додавання через Enter
     taskInput.on("keypress", function (e) {
         if (e.which === 13) {
             $("#addTask").click();
